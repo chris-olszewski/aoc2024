@@ -1,6 +1,6 @@
--- src/Day.hs
 module Day
   ( Day (..)
+  , Part (..)
   , loadInput
   , runDay
   ) where
@@ -10,11 +10,11 @@ import Control.Monad (liftM)
 
 data Part = Part1 | Part2
 
-data Day = Day {
-    dayNumber :: Int,
-    part1 :: String -> String,
-    part2 :: String -> String
-    }
+data Day = Day
+  { dayNumber :: Int
+  , part1 :: String -> String
+  , part2 :: String -> String
+  }
 
 loadInput :: Day -> IO String
 loadInput day = readFile $ "data/day" ++ show (dayNumber day) ++ ".txt"
