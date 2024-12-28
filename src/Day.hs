@@ -24,6 +24,6 @@ solution Part1 = part1
 solution Part2 = part2
 
 runDay :: Day -> Part -> IO String
-runDay day part = loadInput day >>= (return . partFn)
+runDay day part = loadInput day >>= return . partFn
   where partFn = solution part day
   

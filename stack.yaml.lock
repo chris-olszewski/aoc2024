@@ -11,9 +11,4 @@ packages:
       size: 584
   original:
     hackage: hspec-2.11.10@sha256:62f300fd84909669466a817a1a7eef68c96f5e40d6d85d23c4ee17d6478895b7,1766
-snapshots:
-- completed:
-    sha256: aa35a270aac57cf98a7f9d99348958fcc9c1e104b1591e79de3524711b02a3b1
-    size: 620478
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/nightly/2024/12/26.yaml
-  original: nightly-2024-12-26
+snapshots: []
