@@ -32,7 +32,7 @@ calcPart1 :: [(Int, Int)] -> Int
 calcPart1 pairs = sum distances
   where
     (xs, ys) = foldr accPart1 ([], []) pairs
-    distances = map (\(x, y) -> abs (x - y)) (zip xs ys)
+    distances = zipWith (\ x y -> abs (x - y)) xs ys
 
 accPart1 :: (Int, Int) -> ([Int], [Int]) -> ([Int], [Int])
 accPart1 (x, y) (xs, ys) = (insert x xs, insert y ys)
@@ -40,12 +40,12 @@ accPart1 (x, y) (xs, ys) = (insert x xs, insert y ys)
 calcPart2 :: [(Int, Int)] -> Int
 calcPart2 pairs = sum similarities
   where
-    similarities = map (\x -> (Map.findWithDefault 0 x numCount) * x) xs
+    similarities = map (\x -> Map.findWithDefault 0 x numCount * x) xs
     (xs, ys) = foldr accPart1 ([], []) pairs
     numCount = freq ys
 
 freq :: [Int] -> IntMap Int
-freq xs = foldr (\x m -> Map.insertWith (+) x 1 m) Map.empty xs
+freq = foldr (\x m -> Map.insertWith (+) x 1 m) Map.empty
 
 p1 :: String -> String
 p1 = show . calcPart1 . input

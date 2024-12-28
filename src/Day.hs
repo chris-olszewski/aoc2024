@@ -1,20 +1,20 @@
 module Day
-  ( Day (..),
-    Part (..),
-    loadInput,
-    runDay,
-  )
-where
+  ( Day (..)
+  , Part (..)
+  , loadInput
+  , runDay
+  ) where
 
-import Control.Monad (liftM)
 import System.IO (readFile)
+import Control.Monad (liftM)
+import Data.Functor ((<&>))
 
 data Part = Part1 | Part2
 
 data Day = Day
-  { dayNumber :: Int,
-    part1 :: String -> String,
-    part2 :: String -> String
+  { dayNumber :: Int
+  , part1 :: String -> String
+  , part2 :: String -> String
   }
 
 loadInput :: Day -> IO String
@@ -25,6 +25,4 @@ solution Part1 = part1
 solution Part2 = part2
 
 runDay :: Day -> Part -> IO String
-runDay day part = loadInput day >>= return . partFn
-  where
-    partFn = solution part day
+runDay day part = loadInput day <&> solution part day
