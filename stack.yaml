@@ -1,4 +1,4 @@
-snapshot: ghc-9.8.2
+snapshot: nightly-2024-06-12
 packages: [.]
 extra-deps:
  - hspec-2.11.10@sha256:62f300fd84909669466a817a1a7eef68c96f5e40d6d85d23c4ee17d6478895b7,1766
