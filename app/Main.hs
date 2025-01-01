@@ -2,6 +2,7 @@ import qualified Data.List as List
 import Day (Day (..), Part (..), runDay)
 import Day01 (day01)
 import Day02 (day02)
+import Day03 (day03)
 import System.Environment (getArgs)
 
 main :: IO ()
@@ -12,7 +13,7 @@ main = do
   putStrLn solution
 
 days :: [Day]
-days = [day01, day02]
+days = [day01, day02, day03]
 
 getDay :: Int -> Day
 getDay d = case day of
