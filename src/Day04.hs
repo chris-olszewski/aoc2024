@@ -55,7 +55,7 @@ inBounds word grid = all isValid word
         isValid (x, y) = 0 <= x && x < cols && 0 <= y && y < rows
 
 checkX :: X -> [[Char]] -> Bool
-checkX (a, b) grid = inBounds a grid && inBounds b grid && isMas a grid && isMas b grid
+checkX (a, b) grid = and $ [inBounds a, inBounds b, isMas a, isMas b] <*> pure grid
 
 getC :: Pos -> [[Char]] -> Char
 getC (x, y) grid = grid !! y !! x
