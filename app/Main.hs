@@ -3,6 +3,7 @@ import Day (Day (..), Part (..), runDay)
 import Day01 (day01)
 import Day02 (day02)
 import Day03 (day03)
+import Day04 (day04)
 import System.Environment (getArgs)
 
 main :: IO ()
@@ -13,7 +14,7 @@ main = do
   putStrLn solution
 
 days :: [Day]
-days = [day01, day02, day03]
+days = [day01, day02, day03, day04]
 
 getDay :: Int -> Day
 getDay d = case day of
