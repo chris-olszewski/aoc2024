@@ -1,4 +1,5 @@
 {-# LANGUAGE TupleSections #-}
+
 module Day05 (day05) where
 
 import Data.Map (Map)
@@ -6,7 +7,7 @@ import qualified Data.Map as M
 import Data.Set (Set)
 import qualified Data.Set as S
 import Day (Day (..))
-import Text.Parsec (endOfLine, eof, many, many1, sepBy, parse)
+import Text.Parsec (endOfLine, eof, many, many1, parse, sepBy)
 import Text.Parsec.Char (char, digit)
 import Text.Parsec.String (Parser)
 
@@ -40,8 +41,8 @@ prog = do
 
 parseProg :: String -> ([Rule], [Update])
 parseProg s = case parse prog "" s of
-    Left err -> error $ show err
-    Right p -> p
+  Left err -> error $ show err
+  Right p -> p
 
 -- Page l, must be updated before r
 type Rule = (Int, Int)
@@ -56,7 +57,7 @@ buildManifest (rs, us) = fromRules `M.union` fromUpdates
   where
     f (l, r) = M.insertWith S.union l $ S.singleton r
     fromRules = foldr f M.empty rs
-    fromUpdates = M.fromList . map (, S.empty) . S.toList . S.fromList $ concat us
+    fromUpdates = M.fromList . map (,S.empty) . S.toList . S.fromList $ concat us
 
 -- checking a rule comes down to
 -- for rule l|r if we come across l, then r cannot have been seen yet
@@ -76,29 +77,30 @@ checkUpdateHelper seen manifest (p : ps) = checkPage manifest seen p && checkUpd
 -- checks if two pages need to be swapped
 needsSwap :: Manifest -> Int -> Int -> Bool
 needsSwap m a b = S.member a rules
-    where
-        rules = M.findWithDefault S.empty b m
+  where
+    rules = M.findWithDefault S.empty b m
 
 bubble :: (a -> a -> Bool) -> [a] -> [a]
 bubble f xs
-    | swapped = bubble f xs'
-    | otherwise = xs'
-    where (xs', swapped) = bubbleHelper f xs
+  | swapped = bubble f xs'
+  | otherwise = xs'
+  where
+    (xs', swapped) = bubbleHelper f xs
 
 bubbleHelper :: (a -> a -> Bool) -> [a] -> ([a], Bool)
 bubbleHelper f [] = ([], False)
 bubbleHelper f [x] = ([x], False)
-bubbleHelper f (x:y:ys)
-    | f x y = (y:xys', True)
-    | otherwise = (x : ys', ysSwap)
-    where
-        (ys', ysSwap) = bubbleHelper f (y:ys)
-        (xys', xysSwap) = bubbleHelper f (x:ys)
+bubbleHelper f (x : y : ys)
+  | f x y = (y : xys', True)
+  | otherwise = (x : ys', ysSwap)
+  where
+    (ys', ysSwap) = bubbleHelper f (y : ys)
+    (xys', xysSwap) = bubbleHelper f (x : ys)
 
 fixUpdate :: Manifest -> Update -> Update
 fixUpdate m = bubble s
-    where
-        s = needsSwap m
+  where
+    s = needsSwap m
 
 getMiddle :: [a] -> a
 getMiddle xs = xs !! mid
@@ -107,16 +109,16 @@ getMiddle xs = xs !! mid
 
 calcMidSum :: ([Rule], [Update]) -> Int
 calcMidSum (r, u) = (sum . map getMiddle) u'
-    where
-        manifest = buildManifest (r, u)
-        u' = filter (checkUpdate manifest) u
+  where
+    manifest = buildManifest (r, u)
+    u' = filter (checkUpdate manifest) u
 
 calcChangedMidSum :: ([Rule], [Update]) -> Int
 calcChangedMidSum (r, u) = (sum . map getMiddle) fixed
-    where
-        manifest = buildManifest (r, u)
-        u' = filter (not . checkUpdate manifest) u
-        fixed = map (fixUpdate manifest) u'
+  where
+    manifest = buildManifest (r, u)
+    u' = filter (not . checkUpdate manifest) u
+    fixed = map (fixUpdate manifest) u'
 
 p1 :: String -> String
 p1 = show . calcMidSum . parseProg
@@ -125,34 +127,35 @@ p2 :: String -> String
 p2 = show . calcChangedMidSum . parseProg
 
 testInput :: String
-testInput = "47|53\n\
-\97|13\n\
-\97|61\n\
-\97|47\n\
-\75|29\n\
-\61|13\n\
-\75|53\n\
-\29|13\n\
-\97|29\n\
-\53|29\n\
-\61|53\n\
-\97|53\n\
-\61|29\n\
-\47|13\n\
-\75|47\n\
-\97|75\n\
-\47|61\n\
-\75|61\n\
-\47|29\n\
-\75|13\n\
-\53|13\n\
-\\n\
-\75,47,61,53,29\n\
-\97,61,53,29,13\n\
-\75,29,13\n\
-\75,97,47,61,53\n\
-\61,13,29\n\
-\97,13,75,29,47\n"
+testInput =
+  "47|53\n\
+  \97|13\n\
+  \97|61\n\
+  \97|47\n\
+  \75|29\n\
+  \61|13\n\
+  \75|53\n\
+  \29|13\n\
+  \97|29\n\
+  \53|29\n\
+  \61|53\n\
+  \97|53\n\
+  \61|29\n\
+  \47|13\n\
+  \75|47\n\
+  \97|75\n\
+  \47|61\n\
+  \75|61\n\
+  \47|29\n\
+  \75|13\n\
+  \53|13\n\
+  \\n\
+  \75,47,61,53,29\n\
+  \97,61,53,29,13\n\
+  \75,29,13\n\
+  \75,97,47,61,53\n\
+  \61,13,29\n\
+  \97,13,75,29,47\n"
 
 day05 :: Day
 day05 =
